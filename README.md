@@ -2,7 +2,7 @@
 
 **Question:** can you let people ask a database questions in plain English without letting them (or a model) break it, and how do you *measure* whether the answers are right?
 
-**Live app:** _add Streamlit link_
+**Live app:** https://querypilot-sql.streamlit.app
 
 ## What it does
 - Chat interface over a synthetic shop database (customers, products, orders, order items).
