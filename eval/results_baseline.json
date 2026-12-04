@@ -1,0 +1,230 @@
+{
+ "summary": {
+  "mode": "baseline",
+  "overall": 0.583,
+  "by_tier": {
+   "easy": 0.875,
+   "medium": 0.75,
+   "hard": 0.125
+  },
+  "n": 24
+ },
+ "results": [
+  {
+   "id": 1,
+   "tier": "easy",
+   "question": "How many customers are there?",
+   "correct": true,
+   "answered": true,
+   "sql": "SELECT COUNT(*) FROM customers LIMIT 100",
+   "error": ""
+  },
+  {
+   "id": 2,
+   "tier": "easy",
+   "question": "How many orders are there?",
+   "correct": true,
+   "answered": true,
+   "sql": "SELECT COUNT(*) FROM orders LIMIT 100",
+   "error": ""
+  },
+  {
+   "id": 3,
+   "tier": "easy",
+   "question": "How many products are there?",
+   "correct": true,
+   "answered": true,
+   "sql": "SELECT COUNT(*) FROM products LIMIT 100",
+   "error": ""
+  },
+  {
+   "id": 4,
+   "tier": "easy",
+   "question": "How many cancelled orders are there?",
+   "correct": true,
+   "answered": true,
+   "sql": "SELECT COUNT(*) FROM orders WHERE status = 'cancelled' LIMIT 100",
+   "error": ""
+  },
+  {
+   "id": 5,
+   "tier": "easy",
+   "question": "How many completed orders are there?",
+   "correct": true,
+   "answered": true,
+   "sql": "SELECT COUNT(*) FROM orders WHERE status = 'completed' LIMIT 100",
+   "error": ""
+  },
+  {
+   "id": 6,
+   "tier": "easy",
+   "question": "Customers by country",
+   "correct": true,
+   "answered": true,
+   "sql": "SELECT country, COUNT(*) AS customers FROM customers GROUP BY country ORDER BY customers DESC LIMIT 100",
+   "error": ""
+  },
+  {
+   "id": 7,
+   "tier": "easy",
+   "question": "Orders by status",
+   "correct": true,
+   "answered": true,
+   "sql": "SELECT status, COUNT(*) AS orders FROM orders GROUP BY status ORDER BY orders DESC LIMIT 100",
+   "error": ""
+  },
+  {
+   "id": 8,
+   "tier": "easy",
+   "question": "What is the most expensive product?",
+   "correct": false,
+   "answered": false,
+   "sql": "",
+   "error": "The rule-based baseline does not know this question shape. Try LLM mode."
+  },
+  {
+   "id": 9,
+   "tier": "medium",
+   "question": "What is the total revenue?",
+   "correct": true,
+   "answered": true,
+   "sql": "SELECT ROUND(SUM(oi.quantity * p.price), 2) FROM order_items AS oi JOIN products AS p ON p.id = oi.product_id JOIN orders AS o ON o.id = oi.order_id WHERE o.status = 'completed' LIMIT 100",
+   "error": ""
+  },
+  {
+   "id": 10,
+   "tier": "medium",
+   "question": "Revenue by category",
+   "correct": true,
+   "answered": true,
+   "sql": "SELECT p.category, ROUND(SUM(oi.quantity * p.price), 2) AS revenue FROM order_items AS oi JOIN products AS p ON p.id = oi.product_id JOIN orders AS o ON o.id = oi.order_id WHERE o.status = 'completed' GROUP BY p.category ORDER BY revenue DESC LIMIT 100",
+   "error": ""
+  },
+  {
+   "id": 11,
+   "tier": "medium",
+   "question": "Top 5 products by revenue",
+   "correct": true,
+   "answered": true,
+   "sql": "SELECT p.name, ROUND(SUM(oi.quantity * p.price), 2) AS revenue FROM order_items AS oi JOIN products AS p ON p.id = oi.product_id JOIN orders AS o ON o.id = oi.order_id WHERE o.status = 'completed' GROUP BY p.id ORDER BY revenue DESC LIMIT 5",
+   "error": ""
+  },
+  {
+   "id": 12,
+   "tier": "medium",
+   "question": "Top 3 products by units sold",
+   "correct": true,
+   "answered": true,
+   "sql": "SELECT p.name, SUM(oi.quantity) AS units FROM order_items AS oi JOIN products AS p ON p.id = oi.product_id JOIN orders AS o ON o.id = oi.order_id WHERE o.status = 'completed' GROUP BY p.id ORDER BY units DESC LIMIT 3",
+   "error": ""
+  },
+  {
+   "id": 13,
+   "tier": "medium",
+   "question": "What is the average order value?",
+   "correct": true,
+   "answered": true,
+   "sql": "SELECT ROUND(SUM(oi.quantity * p.price) * 1.0 / COUNT(DISTINCT o.id), 2) FROM order_items AS oi JOIN products AS p ON p.id = oi.product_id JOIN orders AS o ON o.id = oi.order_id WHERE o.status = 'completed' LIMIT 100",
+   "error": ""
+  },
+  {
+   "id": 14,
+   "tier": "medium",
+   "question": "Revenue by month",
+   "correct": true,
+   "answered": true,
+   "sql": "SELECT STRFTIME('%Y-%m', o.order_date) AS month, ROUND(SUM(oi.quantity * p.price), 2) AS revenue FROM order_items AS oi JOIN products AS p ON p.id = oi.product_id JOIN orders AS o ON o.id = oi.order_id WHERE o.status = 'completed' GROUP BY month ORDER BY month LIMIT 100",
+   "error": ""
+  },
+  {
+   "id": 15,
+   "tier": "medium",
+   "question": "How many customers signed up in March 2026?",
+   "correct": false,
+   "answered": false,
+   "sql": "",
+   "error": "The rule-based baseline does not know this question shape. Try LLM mode."
+  },
+  {
+   "id": 16,
+   "tier": "medium",
+   "question": "Which country has the most customers?",
+   "correct": false,
+   "answered": false,
+   "sql": "",
+   "error": "The rule-based baseline does not know this question shape. Try LLM mode."
+  },
+  {
+   "id": 17,
+   "tier": "hard",
+   "question": "Revenue by country",
+   "correct": true,
+   "answered": true,
+   "sql": "SELECT c.country, ROUND(SUM(oi.quantity * p.price), 2) AS revenue FROM order_items AS oi JOIN products AS p ON p.id = oi.product_id JOIN orders AS o ON o.id = oi.order_id JOIN customers AS c ON c.id = o.customer_id WHERE o.status = 'completed' GROUP BY c.country ORDER BY revenue DESC LIMIT 100",
+   "error": ""
+  },
+  {
+   "id": 18,
+   "tier": "hard",
+   "question": "Which customers have placed more than 6 orders?",
+   "correct": false,
+   "answered": false,
+   "sql": "",
+   "error": "The rule-based baseline does not know this question shape. Try LLM mode."
+  },
+  {
+   "id": 19,
+   "tier": "hard",
+   "question": "What share of orders were cancelled, as a percentage rounded to 1 decimal?",
+   "correct": false,
+   "answered": false,
+   "sql": "",
+   "error": "The rule-based baseline does not know this question shape. Try LLM mode."
+  },
+  {
+   "id": 20,
+   "tier": "hard",
+   "question": "Which product category has the highest average price?",
+   "correct": false,
+   "answered": false,
+   "sql": "",
+   "error": "The rule-based baseline does not know this question shape. Try LLM mode."
+  },
+  {
+   "id": 21,
+   "tier": "hard",
+   "question": "How many customers have never placed an order?",
+   "correct": false,
+   "answered": false,
+   "sql": "",
+   "error": "The rule-based baseline does not know this question shape. Try LLM mode."
+  },
+  {
+   "id": 22,
+   "tier": "hard",
+   "question": "Top 3 customers by completed revenue",
+   "correct": false,
+   "answered": false,
+   "sql": "",
+   "error": "The rule-based baseline does not know this question shape. Try LLM mode."
+  },
+  {
+   "id": 23,
+   "tier": "hard",
+   "question": "Month with the most completed orders",
+   "correct": false,
+   "answered": false,
+   "sql": "",
+   "error": "The rule-based baseline does not know this question shape. Try LLM mode."
+  },
+  {
+   "id": 24,
+   "tier": "hard",
+   "question": "Average number of items per order",
+   "correct": false,
+   "answered": false,
+   "sql": "",
+   "error": "The rule-based baseline does not know this question shape. Try LLM mode."
+  }
+ ]
+}

@@ -1,0 +1,146 @@
+[
+ {
+  "id": 1,
+  "tier": "easy",
+  "question": "How many customers are there?",
+  "gold_sql": "SELECT COUNT(*) FROM customers"
+ },
+ {
+  "id": 2,
+  "tier": "easy",
+  "question": "How many orders are there?",
+  "gold_sql": "SELECT COUNT(*) FROM orders"
+ },
+ {
+  "id": 3,
+  "tier": "easy",
+  "question": "How many products are there?",
+  "gold_sql": "SELECT COUNT(*) FROM products"
+ },
+ {
+  "id": 4,
+  "tier": "easy",
+  "question": "How many cancelled orders are there?",
+  "gold_sql": "SELECT COUNT(*) FROM orders WHERE status='cancelled'"
+ },
+ {
+  "id": 5,
+  "tier": "easy",
+  "question": "How many completed orders are there?",
+  "gold_sql": "SELECT COUNT(*) FROM orders WHERE status='completed'"
+ },
+ {
+  "id": 6,
+  "tier": "easy",
+  "question": "Customers by country",
+  "gold_sql": "SELECT country, COUNT(*) FROM customers GROUP BY country ORDER BY 2 DESC"
+ },
+ {
+  "id": 7,
+  "tier": "easy",
+  "question": "Orders by status",
+  "gold_sql": "SELECT status, COUNT(*) FROM orders GROUP BY status ORDER BY 2 DESC"
+ },
+ {
+  "id": 8,
+  "tier": "easy",
+  "question": "What is the most expensive product?",
+  "gold_sql": "SELECT name FROM products ORDER BY price DESC LIMIT 1"
+ },
+ {
+  "id": 9,
+  "tier": "medium",
+  "question": "What is the total revenue?",
+  "gold_sql": "SELECT ROUND(SUM(oi.quantity * p.price),2) FROM order_items oi JOIN products p ON p.id=oi.product_id JOIN orders o ON o.id=oi.order_id WHERE o.status='completed'"
+ },
+ {
+  "id": 10,
+  "tier": "medium",
+  "question": "Revenue by category",
+  "gold_sql": "SELECT p.category, ROUND(SUM(oi.quantity * p.price),2) FROM order_items oi JOIN products p ON p.id=oi.product_id JOIN orders o ON o.id=oi.order_id WHERE o.status='completed' GROUP BY p.category ORDER BY 2 DESC"
+ },
+ {
+  "id": 11,
+  "tier": "medium",
+  "question": "Top 5 products by revenue",
+  "gold_sql": "SELECT p.name, ROUND(SUM(oi.quantity * p.price),2) FROM order_items oi JOIN products p ON p.id=oi.product_id JOIN orders o ON o.id=oi.order_id WHERE o.status='completed' GROUP BY p.id ORDER BY 2 DESC LIMIT 5"
+ },
+ {
+  "id": 12,
+  "tier": "medium",
+  "question": "Top 3 products by units sold",
+  "gold_sql": "SELECT p.name, SUM(oi.quantity) FROM order_items oi JOIN products p ON p.id=oi.product_id JOIN orders o ON o.id=oi.order_id WHERE o.status='completed' GROUP BY p.id ORDER BY 2 DESC LIMIT 3"
+ },
+ {
+  "id": 13,
+  "tier": "medium",
+  "question": "What is the average order value?",
+  "gold_sql": "SELECT ROUND(SUM(oi.quantity * p.price)*1.0/COUNT(DISTINCT o.id),2) FROM order_items oi JOIN products p ON p.id=oi.product_id JOIN orders o ON o.id=oi.order_id WHERE o.status='completed'"
+ },
+ {
+  "id": 14,
+  "tier": "medium",
+  "question": "Revenue by month",
+  "gold_sql": "SELECT strftime('%Y-%m',o.order_date), ROUND(SUM(oi.quantity * p.price),2) FROM order_items oi JOIN products p ON p.id=oi.product_id JOIN orders o ON o.id=oi.order_id WHERE o.status='completed' GROUP BY 1 ORDER BY 1"
+ },
+ {
+  "id": 15,
+  "tier": "medium",
+  "question": "How many customers signed up in March 2026?",
+  "gold_sql": "SELECT COUNT(*) FROM customers WHERE strftime('%Y-%m',signup_date)='2026-03'"
+ },
+ {
+  "id": 16,
+  "tier": "medium",
+  "question": "Which country has the most customers?",
+  "gold_sql": "SELECT country FROM customers GROUP BY country ORDER BY COUNT(*) DESC LIMIT 1"
+ },
+ {
+  "id": 17,
+  "tier": "hard",
+  "question": "Revenue by country",
+  "gold_sql": "SELECT c.country, ROUND(SUM(oi.quantity * p.price),2) FROM order_items oi JOIN products p ON p.id=oi.product_id JOIN orders o ON o.id=oi.order_id JOIN customers c ON c.id=o.customer_id WHERE o.status='completed' GROUP BY c.country ORDER BY 2 DESC"
+ },
+ {
+  "id": 18,
+  "tier": "hard",
+  "question": "Which customers have placed more than 6 orders?",
+  "gold_sql": "SELECT customer_id FROM orders GROUP BY customer_id HAVING COUNT(*)>6 ORDER BY customer_id"
+ },
+ {
+  "id": 19,
+  "tier": "hard",
+  "question": "What share of orders were cancelled, as a percentage rounded to 1 decimal?",
+  "gold_sql": "SELECT ROUND(100.0*SUM(status='cancelled')/COUNT(*),1) FROM orders"
+ },
+ {
+  "id": 20,
+  "tier": "hard",
+  "question": "Which product category has the highest average price?",
+  "gold_sql": "SELECT category FROM products GROUP BY category ORDER BY AVG(price) DESC LIMIT 1"
+ },
+ {
+  "id": 21,
+  "tier": "hard",
+  "question": "How many customers have never placed an order?",
+  "gold_sql": "SELECT COUNT(*) FROM customers WHERE id NOT IN (SELECT customer_id FROM orders)"
+ },
+ {
+  "id": 22,
+  "tier": "hard",
+  "question": "Top 3 customers by completed revenue",
+  "gold_sql": "SELECT o.customer_id, ROUND(SUM(oi.quantity * p.price),2) FROM order_items oi JOIN products p ON p.id=oi.product_id JOIN orders o ON o.id=oi.order_id WHERE o.status='completed' GROUP BY o.customer_id ORDER BY 2 DESC LIMIT 3"
+ },
+ {
+  "id": 23,
+  "tier": "hard",
+  "question": "Month with the most completed orders",
+  "gold_sql": "SELECT strftime('%Y-%m',order_date) FROM orders WHERE status='completed' GROUP BY 1 ORDER BY COUNT(*) DESC LIMIT 1"
+ },
+ {
+  "id": 24,
+  "tier": "hard",
+  "question": "Average number of items per order",
+  "gold_sql": "SELECT ROUND(SUM(quantity)*1.0/COUNT(DISTINCT order_id),2) FROM order_items"
+ }
+]
